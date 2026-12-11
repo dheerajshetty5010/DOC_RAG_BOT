@@ -100,3 +100,7 @@ Doc QA Bot/
 ├── .env.example          # Template for .env
 └── .env                  # Your local settings (not committed)
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
