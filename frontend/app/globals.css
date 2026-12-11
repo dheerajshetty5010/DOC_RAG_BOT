@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Doc QA palette: cool paper and slate ink, with highlighter yellow used only to
+  Document RAG Agent palette: cool paper and slate ink, with highlighter yellow used only to
   mark where an answer came from (and the streaming cursor).
 */
 @theme {

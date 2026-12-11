@@ -1,6 +1,6 @@
-# Doc QA frontend
+# Document RAG Agent: frontend
 
-A Next.js chat interface for the Doc QA Bot API. Add documents, watch them get
+A Next.js chat interface for the Document RAG Agent API. Add documents, watch them get
 processed, and ask questions. Answers stream in as they're written, with the
 source documents marked underneath.
 

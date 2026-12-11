@@ -1,6 +1,6 @@
 # Acme Cloud Customer Handbook (sample document)
 
-This is a made-up document for trying out Doc QA Bot. Upload it, then ask questions
+This is a made-up document for trying out Document RAG Agent. Upload it, then ask questions
 like "What is the refund policy?" or "How do I reset my password?".
 
 ## Plans

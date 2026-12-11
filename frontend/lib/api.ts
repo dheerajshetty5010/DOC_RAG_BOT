@@ -1,4 +1,4 @@
-// Client for the Doc QA Bot FastAPI backend.
+// Client for the Document RAG Agent FastAPI backend.
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 

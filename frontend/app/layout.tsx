@@ -13,7 +13,7 @@ const literata = Literata({
 });
 
 export const metadata: Metadata = {
-  title: "Doc QA",
+  title: "Document RAG Agent",
   description: "Ask questions about your documents and see where each answer came from.",
 };
 
