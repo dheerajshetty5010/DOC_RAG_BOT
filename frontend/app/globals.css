@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/*
+  Doc QA palette: cool paper and slate ink, with highlighter yellow used only to
+  mark where an answer came from (and the streaming cursor).
+*/
+@theme {
+  --color-paper: #f6f7f5;
+  --color-sheet: #ffffff;
+  --color-ink: #1f2a37;
+  --color-ink-soft: #5b6675;
+  --color-rule: #e3e7eb;
+  --color-rule-strong: #c9d0d8;
+  --color-blue: #2c4a78;
+  --color-mine: #e7edf5;
+  --color-highlight: #f2e35b;
+  --color-ok: #2e7d4f;
+  --color-bad: #a8322b;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-literata), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* A source filename, marked like a highlighter stroke on a printout */
+mark.source {
+  background: linear-gradient(
+    to bottom,
+    transparent 12%,
+    var(--color-highlight) 12%,
+    var(--color-highlight) 88%,
+    transparent 88%
+  );
+  color: var(--color-ink);
+  padding: 0 0.3em;
+  margin: 0 -0.05em;
+  font-weight: 500;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Assistant answers: set for reading, not as chat bubbles */
+.answer {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.answer > * + * {
+  margin-top: 0.85em;
+}
+.answer ul,
+.answer ol {
+  padding-left: 1.3em;
+}
+.answer ul {
+  list-style: disc;
+}
+.answer ol {
+  list-style: decimal;
+}
+.answer li + li {
+  margin-top: 0.3em;
+}
+.answer li::marker {
+  color: var(--color-ink-soft);
+}
+.answer strong {
+  font-weight: 600;
+}
+.answer a {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+.answer code {
+  font-size: 0.88em;
+  background: var(--color-mine);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+.answer pre {
+  overflow-x: auto;
+  background: var(--color-sheet);
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  padding: 0.8em 1em;
+}
+.answer pre code {
+  background: none;
+  padding: 0;
+}
+.answer h1,
+.answer h2,
+.answer h3 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Streaming cursor: a small highlighter block after the last text */
+.answer.streaming > p:last-child::after,
+.answer.streaming > ul:last-child > li:last-child::after,
+.answer.streaming > ol:last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: -0.15em;
+  background: var(--color-highlight);
+  animation: caret-blink 1s steps(2, start) infinite;
+}
+
+@keyframes caret-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer.streaming > p:last-child::after,
+  .answer.streaming > ul:last-child > li:last-child::after,
+  .answer.streaming > ol:last-child > li:last-child::after {
+    animation: none;
+  }
+}
