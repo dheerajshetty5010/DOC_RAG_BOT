@@ -52,6 +52,12 @@ def init_db():
             )
         """)
 
+        # Row-level security with no policies: blocks hosted REST APIs (such as
+        # Supabase's Data API) from reading these tables. The app connects as the
+        # table owner, which RLS doesn't apply to, so the app itself is unaffected.
+        cur.execute("ALTER TABLE documents ENABLE ROW LEVEL SECURITY")
+        cur.execute("ALTER TABLE chunks ENABLE ROW LEVEL SECURITY")
+
         # Index for fast similarity search
         cur.execute("""
             CREATE INDEX IF NOT EXISTS chunks_embedding_idx

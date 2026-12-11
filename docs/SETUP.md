@@ -23,7 +23,24 @@ This matches the default `DATABASE_URL` in `.env.example`:
 Later, stop and start it with `docker stop docqa-db` / `docker start docqa-db`.
 Data is kept in the container until you remove it (`docker rm docqa-db`).
 
-### Option B: An existing Postgres install
+### Option B: Supabase (hosted, free tier)
+
+1. Create a project at supabase.com, then enable the `vector` extension under
+   **Database → Extensions**.
+2. Click **Connect** and copy the **Session pooler** connection string. The direct
+   connection is IPv6-only on the free plan, which many networks don't support.
+3. In `.env`, set `DATABASE_URL` to that string with your database password filled
+   in (remove the `[ ]` around the placeholder) and `?sslmode=require` on the end:
+
+   ```ini
+   DATABASE_URL=postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+   ```
+
+If the password contains `@`, `:`, `/` or `#`, URL-encode it or pick one without
+them. The app enables row-level security on its tables, so Supabase's public
+Data API can't read them.
+
+### Option C: An existing Postgres install
 
 Install pgvector for your Postgres version (see the
 [pgvector install guide](https://github.com/pgvector/pgvector#installation)), then

@@ -11,6 +11,22 @@ with [pgvector](https://github.com/pgvector/pgvector). For each question, the mo
 similar chunks are retrieved and handed to a chat model, which writes the answer
 using only that context.
 
+![Doc QA answering questions about an uploaded handbook, with the source document highlighted under each answer](docs/images/conversation.png)
+
+## Screenshots
+
+These come from a real run: Supabase Postgres with pgvector, OpenAI
+`text-embedding-3-small` and `gpt-4o-mini`, and the sample
+[handbook](samples/handbook.md).
+
+| Answer streaming in | Small screens and unrelated questions |
+|---|---|
+| ![An answer appearing word by word, with a highlighter cursor at the end](docs/images/streaming.png) | ![Mobile layout; a question the documents can't answer gets a clear "couldn't find" reply](docs/images/mobile.png) |
+
+| Ready to ask |
+|---|
+| ![After uploading, the document shows Ready and the page lists which files answers will come from](docs/images/ready.png) |
+
 ## Features
 
 - Upload `.txt`, `.md` and `.pdf` files (PDF text extracted with `pdfplumber`)
