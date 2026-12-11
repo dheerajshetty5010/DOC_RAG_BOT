@@ -34,7 +34,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Document RAG Agent", lifespan=lifespan)
+app = FastAPI(title="Doc Q&A - RAG Agent", lifespan=lifespan)
 
 # Let the browser frontend (a different origin) call the API
 app.add_middleware(

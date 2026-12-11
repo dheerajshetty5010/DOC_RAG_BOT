@@ -1,4 +1,4 @@
-# 🤖 Document RAG Agent
+# 🤖 Doc Q&A - RAG Agent
 
 A document question-answering app: a FastAPI backend and a Next.js chat interface.
 Upload documents (`.txt`, `.md`, `.pdf`), then ask questions about them in plain
@@ -11,7 +11,7 @@ with [pgvector](https://github.com/pgvector/pgvector). For each question, the mo
 similar chunks are retrieved and handed to a chat model, which writes the answer
 using only that context.
 
-![Document RAG Agent answering questions about an uploaded handbook, with the source document highlighted under each answer](docs/images/conversation.png)
+![Doc Q&A - RAG Agent answering questions about an uploaded handbook, with the source document highlighted under each answer](docs/images/conversation.png)
 
 ## Screenshots
 

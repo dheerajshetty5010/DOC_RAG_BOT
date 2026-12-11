@@ -157,7 +157,7 @@ export default function ChatApp() {
       <main className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
           <h1 className="min-w-0 truncate text-[14px] font-semibold tracking-tight sm:text-[16px]">
-            <span aria-hidden="true">🤖</span> DOCUMENT RAG AGENT
+            <span aria-hidden="true">🤖</span> DOC Q&amp;A - RAG AGENT
           </h1>
           <div className="flex shrink-0 items-center gap-2">
             <button
